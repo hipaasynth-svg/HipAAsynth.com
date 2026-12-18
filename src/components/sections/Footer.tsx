@@ -20,6 +20,9 @@ export function Footer() {
               HipAAsynth LLC<br />
               Minot, North Dakota
             </p>
+            <p className="text-background/70 text-sm mt-3">
+              Founder: Cody Carlson · <a href="https://www.codycarlson.art/" className="underline hover:text-background transition-colors">Art portfolio</a>
+            </p>
           </div>
 
           <div>
