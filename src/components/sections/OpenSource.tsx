@@ -2,21 +2,16 @@ import { motion } from "framer-motion";
 
 const openComponents = [
   { name: "Population engine", license: "AGPL v3" },
+  { name: "7-Axis Stress Test, report and verifier", license: "AGPL v3" },
   { name: "PSF module (Population Sparsity)", license: "AGPL v3" },
   { name: "CC module (Care Continuity)", license: "AGPL v3" },
-  { name: "DIF module (Demographic Impact Framework)", license: "AGPL v3" },
+  { name: "DIF module (Differential Impact Framework)", license: "AGPL v3" },
   { name: "Polymorphic layer (7 forms + metrics)", license: "AGPL v3" },
-];
-
-const closedComponents = [
-  { name: "CAP pipeline (Bitcoin-anchored certification)", license: "Proprietary" },
-  { name: "LLM evaluators & clinical harnesses", license: "BSL 1.1" },
-  { name: "FDA-ready tier logic", license: "Proprietary" },
 ];
 
 export function OpenSource() {
   return (
-    <section id="open-source" className="py-24 bg-muted/30 border-b border-border">
+    <section id="open-source" className="py-24 bg-background border-b border-border">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -29,13 +24,13 @@ export function OpenSource() {
               AGPL-3.0
             </div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-6">
-              Open Source Foundation
+              Run it yourself, free
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              The engine is open source and the methodology is inspectable — any researcher, hospital, or regulator can read the code and verify how the results are produced without contacting us.
+              The whole test is open source. Any researcher, hospital or regulator can read the code, run it and check how a result was produced.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-8">
-              AGPL v3 means: any organization embedding this engine in a commercial product must either open-source their full stack or obtain a commercial license. The open-source release is also the top of the funnel — every published FairnessPassport on a public model is permanent marketing.
+              Building it into a closed-source product? A commercial license is available.
             </p>
             <a
               href="https://github.com/hipaasynth-svg/HipAAsynth"
@@ -73,29 +68,13 @@ export function OpenSource() {
               </div>
             </div>
 
-            <div className="bg-card border border-border rounded-xl overflow-hidden">
-              <div className="bg-muted/50 border-b border-border px-5 py-3">
-                <h3 className="font-mono text-sm font-bold text-foreground">Proprietary — Commercial</h3>
-              </div>
-              <div className="divide-y divide-border">
-                {closedComponents.map((c) => (
-                  <div key={c.name} className="flex items-center justify-between px-5 py-3">
-                    <span className="text-sm text-foreground">{c.name}</span>
-                    <span className="font-mono text-xs text-muted-foreground bg-muted border border-border px-2 py-0.5 rounded">
-                      {c.license}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
             <div className="bg-primary/5 border border-primary/20 rounded-xl p-5">
               <p className="text-sm text-foreground leading-relaxed">
                 <span className="font-semibold">Quick start:</span>{" "}
                 <code className="font-mono text-xs bg-muted border border-border px-2 py-0.5 rounded">pip install -e .</code>{" "}
                 then{" "}
-                <code className="font-mono text-xs bg-muted border border-border px-2 py-0.5 rounded">from hipaasynth.dif import run_audit</code>.
-                The engine runs in under a minute. Zero external dependencies.
+                <code className="font-mono text-xs bg-muted border border-border px-2 py-0.5 rounded">hipaasynth ui</code>{" "}
+                opens the stress test in your browser, on your own computer.
               </p>
             </div>
           </motion.div>

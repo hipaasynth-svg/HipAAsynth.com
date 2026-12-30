@@ -9,12 +9,11 @@ export function Footer() {
                 <div className="w-2 h-2 bg-background rounded-sm"></div>
               </div>
               <span className="font-bold text-xl tracking-tight">
-                HipAA<span className="font-mono font-normal text-primary">synth</span>
+                HipAA<span className="font-mono font-normal text-[#7fb2f5]">synth</span>
               </span>
             </div>
             <p className="text-background/70 text-sm leading-relaxed">
-              Independent Clinical AI Validation Services.<br />
-              Deterministic. Tamper-Evident. Regulator-Mapped.
+              Independent stress testing for clinical AI.
             </p>
             <p className="text-background/50 text-xs mt-4">
               HipAAsynth LLC<br />
@@ -54,15 +53,15 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-sm mb-4 text-background/90 uppercase tracking-wider">Request an Evaluation</h4>
+            <h4 className="font-semibold text-sm mb-4 text-background/90 uppercase tracking-wider">Request a stress test</h4>
             <p className="text-background/70 text-sm leading-relaxed mb-4">
-              Engagements run in 8–16 hours of founder time. The engine runs in under a minute.
+              From $3,500 for one model and one condition.
             </p>
             <a
-              href="mailto:cody@hipaasynth.com"
+              href="/request.html"
               className="inline-block bg-primary text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-primary/90 transition-colors"
             >
-              Contact Us
+              Start a request
             </a>
           </div>
         </div>
@@ -81,8 +80,6 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap gap-4 text-background/40 text-xs font-mono">
             <span>Engine: AGPL-3.0</span>
-            <span>CAP Pipeline: Proprietary</span>
-            <span>Research Extensions: BSL 1.1</span>
           </div>
         </div>
       </div>

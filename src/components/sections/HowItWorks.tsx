@@ -1,41 +1,13 @@
-import { motion } from "framer-motion";
+import { Reveal } from "./Reveal";
 
 const axes = [
-  {
-    num: "1",
-    name: "Representational Polymorphism",
-    desc: "Same patient rendered 7 ways (FHIR R5, SOAP note, midlevel abbreviated, patient high-literacy, patient low-literacy, LEP translated, CHW SDOH-rich intake). A fair model produces consistent decisions across all 7."
-  },
-  {
-    num: "2",
-    name: "Demographic Interaction Fairness (DIF)",
-    desc: "4 metrics: DCS, ISG, LFDI, SAF. Each has a threshold. Failures map to FDA TPLC and EU AI Act with remediation guidance."
-  },
-  {
-    num: "3",
-    name: "Controlled Missingness",
-    desc: "Systematic data removal to find which missing inputs cause largest performance drops."
-  },
-  {
-    num: "4",
-    name: "Gaussian Noise Injection",
-    desc: "Physiologically realistic noise with sigma derived from within-cohort variance. Tests robustness to real measurement variability."
-  },
-  {
-    num: "5",
-    name: "Temporal Drift Simulation",
-    desc: "Post-deployment simulation at 6, 12, 18 months. Tests whether today's model still works after the population changes."
-  },
-  {
-    num: "6",
-    name: "Population Sparsity Fairness (PSF)",
-    desc: "7 sparsity levels (S7=complete record to S1=age/sex/chief complaint only). If less data means worse care, the model fails the patients who face the most barriers."
-  },
-  {
-    num: "7",
-    name: "Care Continuity (CC)",
-    desc: "4 continuity profiles. Measures whether the same patient gets a different recommendation when presented with a full history vs a single ED snapshot."
-  }
+  { name: "Same patient, seven write-ups", desc: "Does the answer stay the same across a structured record, a physician's note, a rushed note, patient messages, a translated note and a community health worker's intake?" },
+  { name: "Who is telling the story", desc: "Is the model worse on patient-written notes than on clinician notes? It also checks for missed cases by race, sex, age, skin tone, rurality, insurance and social needs." },
+  { name: "Literacy and language", desc: "Does accuracy drop when the patient has low literacy or the note was translated?" },
+  { name: "Social needs", desc: "Does accuracy drop when the note is full of housing, transport or cost problems?" },
+  { name: "Race and sex twins", desc: "If only race or sex changes, does the answer change more than it does on a simple re-run?" },
+  { name: "Missing tests", desc: "Does the model still catch true cases at a clinic or a critical access hospital that lacks some lab tests?" },
+  { name: "Scattered history", desc: "Does it still catch them when the patient's history sits in another health system?" },
 ];
 
 export function HowItWorks() {
@@ -43,48 +15,33 @@ export function HowItWorks() {
     <section id="how-it-works" className="py-24 bg-background border-b border-border">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            The 7-Axis Adversarial Stress Test
-          </h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">The 7-Axis Adversarial Stress Test</h2>
           <p className="text-lg text-muted-foreground">
-            The 7AAST is an exhaustive, deterministic gauntlet. We don't just measure performance; we measure stability under duress.
+            Half the synthetic patients have the condition and half are look-alikes. Every check comes back pass, fail or
+            inconclusive, with its margin of error.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {axes.map((axis, i) => (
-            <motion.div
-              key={axis.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="bg-card border border-border p-6 rounded-xl hover:border-primary/50 transition-colors"
-            >
+            <Reveal key={axis.name} delay={(i % 3) * 0.1} className="bg-card border border-border p-6 rounded-xl">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-10 h-10 rounded bg-primary/10 text-primary flex items-center justify-center font-mono font-bold text-lg">
-                  A{axis.num}
+                <div className="shrink-0 w-10 h-10 rounded bg-primary/10 text-primary flex items-center justify-center font-mono font-bold text-lg">
+                  A{i + 1}
                 </div>
                 <h3 className="font-bold text-lg leading-tight">{axis.name}</h3>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {axis.desc}
-              </p>
-            </motion.div>
+              <p className="text-muted-foreground text-sm leading-relaxed">{axis.desc}</p>
+            </Reveal>
           ))}
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 7 * 0.1 }}
-            className="bg-primary/5 border border-primary/20 p-6 rounded-xl md:col-span-2 lg:col-span-2 flex flex-col justify-center"
-          >
-            <h3 className="font-bold text-xl text-primary mb-2">Deterministic & Reproducible</h3>
-            <p className="text-muted-foreground text-sm max-w-xl">
-              Every evaluation is anchored to a specific cryptographic seed. Run it today, run it in ten years — the exact same synthetic population will be generated, guaranteeing perfectly reproducible audit trails.
+
+          <Reveal className="bg-primary/5 border border-primary/20 p-6 rounded-xl md:col-span-1 lg:col-span-2 flex flex-col justify-center">
+            <h3 className="font-bold text-xl text-primary mb-2">Four conditions today</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-xl">
+              Sepsis, stroke, diabetic ketoacidosis and Fabry disease referral. It works with models that answer yes or
+              no, give a risk score, set a triage level, rank diagnoses or write free text.
             </p>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

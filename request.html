@@ -1,199 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request a Cohort — HipAAsynth</title>
-    <meta name="description" content="Request a deterministic synthetic patient cohort from HipAAsynth. Specify size, domain, demographics, and delivery requirements.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
-o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
-o.onload=function(){window.trackingFunctions.onLoad({appId:"69c41c11f0ae56001d157f60"})},
-document.head.appendChild(o)}initApollo();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a stress test — HipAAsynth</title>
+  <meta name="description" content="Ask for an independent stress test of one clinical AI model. From $3,500.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
-    <nav class="site-nav" id="siteNav">
-        <div class="nav-inner">
-            <a href="/" class="nav-brand">
-                <img src="https://hipaasynth.com/logo.png" alt="HipAAsynth logo">
-                HipAAsynth
-            </a>
-            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="/">Home</a></li>
-                <li><a href="/#how-it-works">The Engine</a></li>
-                <li><a href="/#fairness-passport">FairnessPassport</a></li>
-                <li><a href="/#open-source">Open Source</a></li>
-                <li><a href="mailto:cody@hipaasynth.com">Contact</a></li>
-            </ul>
-        </div>
+  <header>
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36">HipAA<span>synth</span></a>
+    <a class="button small" href="/request.html">Request a test</a>
+  </header>
+  <main>
+    <h1>Request a stress test</h1>
+    <p class="lead">From $3,500 for one model and one condition. The price is confirmed in writing before any work starts.</p>
+    <p><a class="button" href="mailto:cody@hipaasynth.com?subject=Stress%20test%20request&amp;body=Company%3A%0AProduct%20and%20model%20version%3A%0ACondition%20%28sepsis%2C%20stroke%2C%20DKA%20or%20Fabry%29%3A%0AWhat%20the%20model%20reads%20%28written%20notes%20or%20structured%20data%29%3A%0AWhat%20it%20answers%20%28yes/no%2C%20score%2C%20triage%20level%2C%20ranked%20list%20or%20free%20text%29%3A%0AWhen%20you%20need%20the%20report%3A%0A%0APlease%20do%20not%20include%20patient%20information.">Email your request</a></p>
+    <p>The button opens an email with these questions filled in. You can also write to <a href="mailto:cody@hipaasynth.com">cody@hipaasynth.com</a>.</p>
+    <h2>What to include</h2>
+    <ul>
+      <li>Your company, product and model version</li>
+      <li>The condition: sepsis, stroke, diabetic ketoacidosis (DKA) or Fabry disease referral</li>
+      <li>What the model reads: written notes or structured data</li>
+      <li>What it answers: yes or no, a risk score, a triage level, a ranked list or free text</li>
+      <li>When you need the report</li>
+    </ul>
+    <p class="note">Please do not send patient information. The test never needs it.</p>
+    <h2>What happens next</h2>
+    <ol>
+      <li>You get a one-page agreement with the scope and price.</li>
+      <li>After the first half is paid, you receive 2,600 short synthetic cases.</li>
+      <li>You run them through your model and send back the answers.</li>
+      <li>After the second half is paid, you receive the report.</li>
+    </ol>
+    <p><a href="/sample-report.pdf">See a sample report (PDF)</a></p>
+  </main>
+  <footer>
+    <nav>
+      <a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/license.html">License</a><a href="/disclaimer.html">Disclaimer</a><a href="/ip-notice.html">IP Notice</a>
     </nav>
-
-    <header class="hero hero-night">
-        <div class="sky-badge-bg" aria-hidden="true">
-            <img src="H.png" alt="">
-        </div>
-        <div class="hero-content">
-            <div class="hero-brand hero-brand-night">Request a Cohort</div>
-            <p class="hero-tagline hero-tagline-night">Specify what you need. We handle the rest.</p>
-            <div class="button-group">
-                <a href="mailto:cody@hipaasynth.com?subject=Cohort%20Request" class="btn btn-sky-primary">Send a Request</a>
-                <a href="/#deliverables" class="btn btn-night-secondary">What You Receive</a>
-            </div>
-        </div>
-    </header>
-
-    <section>
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>What You Can Specify</h2>
-                <p>You define the cohort requirements. Generation logic and implementation remain proprietary.</p>
-            </div>
-            <div class="grid-4 fade-in">
-                <div class="capability-card">
-                    <div class="cap-title">Cohort Size</div>
-                    <ul>
-                        <li>500 patients (starter)</li>
-                        <li>1,000 to 10,000+ (production)</li>
-                        <li>Custom sizes on request</li>
-                    </ul>
-                </div>
-                <div class="capability-card">
-                    <div class="cap-title">Clinical Domain</div>
-                    <ul>
-                        <li>Cardiology, Diabetes, Oncology</li>
-                        <li>SNF, Rare Disease</li>
-                        <li>Longitudinal, Hospital Operations</li>
-                    </ul>
-                </div>
-                <div class="capability-card">
-                    <div class="cap-title">Demographics</div>
-                    <ul>
-                        <li>Age distribution</li>
-                        <li>Sex mix</li>
-                        <li>Condition prevalence targets</li>
-                    </ul>
-                </div>
-                <div class="capability-card">
-                    <div class="cap-title">Delivery</div>
-                    <ul>
-                        <li>Reproducible seed</li>
-                        <li>CSV, schema, validation artifacts</li>
-                        <li>Reproducibility statement</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>How to Request</h2>
-                <p>Send your requirements by email. Include as much or as little detail as you have — we'll follow up to finalize scope before generation.</p>
-            </div>
-            <div class="grid-3x2 fade-in">
-                <div class="capability-card">
-                    <div class="cap-title">Start Simple</div>
-                    <ul>
-                        <li>A domain and cohort size is enough to begin</li>
-                        <li>We'll ask clarifying questions where needed</li>
-                        <li>No technical format required</li>
-                    </ul>
-                </div>
-                <div class="capability-card">
-                    <div class="cap-title">Confirm Before Generation</div>
-                    <ul>
-                        <li>Scope and requirements confirmed in writing before work begins</li>
-                        <li>Pricing confirmed upfront per product tier</li>
-                    </ul>
-                </div>
-                <div class="capability-card">
-                    <div class="cap-title">What You Receive</div>
-                    <ul>
-                        <li>Structured patient CSV with schema</li>
-                        <li>Validation report and reproducibility statement</li>
-                        <li>README with cohort definition summary</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="fade-in" style="text-align:center; margin-top: 48px;">
-                <a href="mailto:cody@hipaasynth.com?subject=Cohort%20Request" class="btn btn-primary">Send a Request</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="safety-section">
-        <div class="container">
-            <div class="safety-box fade-in">
-                <p>HipAAsynth outputs are synthetic and contain no real patient data or PHI. Products and datasets are intended for testing, development, research, and benchmarking. They are not intended for clinical decision-making, diagnosis, treatment, or patient care.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <div class="footer-brand-name">HipAAsynth</div>
-                    <p class="footer-tagline">Deterministic synthetic healthcare data</p>
-                    <div class="footer-badges">
-                        <span class="badge">Synthetic Only</span>
-                        <span class="badge">Zero PHI</span>
-                        <span class="badge">Deterministic</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="footer-col-title">Resources</div>
-                    <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/#deliverables">What You Receive</a></li>
-                        <li><a href="/#open-source">Open Source</a></li>
-                        <li><a href="mailto:cody@hipaasynth.com">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="footer-col-title">Legal</div>
-                    <ul class="footer-links">
-                        <li><a href="license.html">License</a></li>
-                        <li><a href="terms.html">Terms</a></li>
-                        <li><a href="disclaimer.html">Disclaimer</a></li>
-                        <li><a href="privacy.html">Privacy</a></li>
-                        <li><a href="ip-notice.html">IP Notice</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                Synthetic only. No PHI. Deterministic outputs for testing, benchmarking, and validation.
-                <br>Commercial license and usage terms apply.
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        var siteNav = document.getElementById('siteNav');
-        window.addEventListener('scroll', function() {
-            siteNav.classList.toggle('scrolled', window.scrollY > 10);
-        });
-        var hamburgerBtn = document.getElementById('hamburgerBtn');
-        var navLinks = document.getElementById('navLinks');
-        hamburgerBtn.addEventListener('click', function() {
-            navLinks.classList.toggle('open');
-        });
-        navLinks.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() { navLinks.classList.remove('open'); });
-        });
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
-    </script>
+    <p>HipAAsynth LLC, Minot, North Dakota · <a href="mailto:cody@hipaasynth.com">cody@hipaasynth.com</a></p>
+  </footer>
 </body>
 </html>

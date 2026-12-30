@@ -38,20 +38,19 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <button onClick={() => scrollTo("problem")} className="hover:text-foreground transition-colors">The Problem</button>
-          <button onClick={() => scrollTo("how-it-works")} className="hover:text-foreground transition-colors">7AAST Engine</button>
-          <button onClick={() => scrollTo("fairness-passport")} className="hover:text-foreground transition-colors">FairnessPassport</button>
-          <button onClick={() => scrollTo("open-source")} className="hover:text-foreground transition-colors">Open Source</button>
+          <button onClick={() => scrollTo("problem")} className="hover:text-foreground transition-colors">The problem</button>
+          <button onClick={() => scrollTo("how-it-works")} className="hover:text-foreground transition-colors">The test</button>
+          <button onClick={() => scrollTo("sample")} className="hover:text-foreground transition-colors">Sample result</button>
+          <button onClick={() => scrollTo("evaluation")} className="hover:text-foreground transition-colors">Evaluation</button>
+          <button onClick={() => scrollTo("open-source")} className="hover:text-foreground transition-colors">Open source</button>
         </nav>
 
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="sm" className="hidden sm:flex" asChild>
-            <a href="mailto:cody@hipaasynth.com">Contact</a>
+            <a href="https://github.com/hipaasynth-svg/HipAAsynth" target="_blank" rel="noopener noreferrer">GitHub</a>
           </Button>
           <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold" asChild>
-            <a href="https://github.com/hipaasynth-svg/HipAAsynth" target="_blank" rel="noopener noreferrer">
-              View on GitHub
-            </a>
+            <a href="/request.html">Request a test</a>
           </Button>
         </div>
       </div>
